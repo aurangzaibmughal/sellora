@@ -81,7 +81,7 @@ export default function TestChatPage() {
     <div className="min-h-screen flex flex-col bg-[#05060a] bg-grid">
       {/* Header */}
       <header
-        className="px-6 py-4 flex items-center justify-between border-b border-white/[0.07] bg-[#05060a]/90 backdrop-blur-xl"
+        className="px-4 sm:px-6 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.07] bg-[#05060a]/90 backdrop-blur-xl"
       >
         <div className="flex items-center gap-4">
           <Link href={`/dashboard/${botId}`} className="text-slate-400 hover:text-white text-sm">
@@ -119,7 +119,7 @@ export default function TestChatPage() {
         {messages.map((m, i) => (
           <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
             <div
-              className={`max-w-[80%] px-4 py-3 text-sm leading-relaxed ${
+              className={`max-w-[88%] sm:max-w-[80%] px-4 py-3 text-sm leading-relaxed break-words ${
                 m.role === 'user' ? 'chat-bubble-user text-white' : 'chat-bubble-bot text-slate-200'
               }`}
             >
@@ -156,7 +156,7 @@ export default function TestChatPage() {
 
       {/* Input */}
       <div
-        className="p-4"
+        className="p-3 sm:p-4"
         style={{ borderTop: '1px solid rgba(99,102,241,0.15)', background: 'rgba(10,10,15,0.95)' }}
       >
         <form
@@ -164,20 +164,20 @@ export default function TestChatPage() {
             e.preventDefault();
             sendMessage();
           }}
-          className="max-w-3xl mx-auto flex gap-3"
+          className="max-w-3xl mx-auto flex gap-2 sm:gap-3"
         >
           <input
             type="text"
             placeholder="Roman Urdu ya English mein message likhein..."
             value={input}
             onChange={e => setInput(e.target.value)}
-            className="flex-1 px-4 py-3 rounded-xl text-white placeholder-slate-500 text-sm"
+            className="min-w-0 flex-1 px-3.5 sm:px-4 py-3 rounded-xl text-white placeholder-slate-500 text-sm"
             style={{ background: 'rgba(21,21,31,0.9)', border: '1px solid rgba(99,102,241,0.25)' }}
           />
           <button
             type="submit"
             disabled={loading || !input.trim()}
-            className="px-6 py-3 rounded-xl font-semibold text-white text-sm transition-all hover:scale-105 disabled:opacity-50"
+            className="px-4 sm:px-6 py-3 rounded-xl font-semibold text-white text-sm transition-all hover:scale-105 disabled:opacity-50 flex-shrink-0"
             style={{ background: bot?.bot_color || 'linear-gradient(135deg,#6366f1,#4f46e5)' }}
           >
             Send →

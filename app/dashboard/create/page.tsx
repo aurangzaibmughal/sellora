@@ -301,7 +301,7 @@ export default function CreateBotPage() {
               </div>
             </div>
 
-            <div className="flex gap-3 mt-8">
+            <div className="flex flex-col sm:flex-row gap-3 mt-8">
               <button
                 onClick={() => setStep(0)}
                 className="flex-1 py-4 rounded-xl font-semibold text-slate-300 transition-all"
@@ -413,7 +413,7 @@ export default function CreateBotPage() {
               </pre>
             </div>
 
-            <div className="flex gap-3">
+            <div className="flex flex-col sm:flex-row gap-3">
               <Link
                 href={`/chat/${createdBot?.id}`}
                 className="flex-1 py-4 rounded-xl font-semibold text-white text-center transition-all hover:opacity-80"

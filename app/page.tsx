@@ -181,7 +181,7 @@ export default function HomePage() {
 
               <h1
                 aria-label={HERO_FULL}
-                className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-white min-h-[132px] sm:min-h-[168px] lg:min-h-[196px]"
+                className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-white min-h-[108px] sm:min-h-[168px] lg:min-h-[196px]"
               >
                 {prefixTyped}
                 {accentTyped && <span className="gradient-accent-text">{accentTyped}</span>}
@@ -238,7 +238,7 @@ export default function HomePage() {
             <div className="lg:col-span-5">
               <div className="glass-panel rounded-2xl overflow-hidden">
                 {/* Simulator Header */}
-                <div className="px-5 py-4 border-b border-white/[0.08] flex items-center justify-between bg-white/[0.02]">
+                <div className="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-2 bg-white/[0.02]">
                   <div className="flex items-center gap-3">
                     <img
                       src="/sellora-logo.png"
@@ -303,7 +303,7 @@ export default function HomePage() {
                 </div>
 
                 {/* Footer bar */}
-                <div className="px-5 py-3 border-t border-white/[0.06] flex items-center justify-between bg-[#06070c] text-xs text-slate-400">
+                <div className="px-4 sm:px-5 py-3 border-t border-white/[0.06] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 bg-[#06070c] text-xs text-slate-400">
                   <span>Click any tab above to preview agent switching</span>
                   <Link href="/dashboard/create" className="text-indigo-400 hover:text-indigo-300 font-semibold">
                     Try Your Own URL →

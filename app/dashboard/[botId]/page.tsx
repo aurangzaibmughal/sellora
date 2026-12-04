@@ -87,23 +87,23 @@ export default function BotDetailPage() {
     <div className="min-h-screen bg-[#05060a] bg-grid">
       {/* Header */}
       <header
-        className="sticky top-0 z-50 px-6 py-4 border-b border-white/[0.07] bg-[#05060a]/85 backdrop-blur-xl"
+        className="sticky top-0 z-50 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-white/[0.07] bg-[#05060a]/85 backdrop-blur-xl"
       >
-        <div className="max-w-6xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <Link href="/dashboard" className="text-slate-400 hover:text-white transition-colors text-sm">
+        <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+            <Link href="/dashboard" className="text-slate-400 hover:text-white transition-colors text-xs sm:text-sm flex-shrink-0">
               ← Dashboard
             </Link>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5 min-w-0">
               <div
-                className="w-8 h-8 rounded-lg flex items-center justify-center"
+                className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
                 style={{ background: bot.bot_color || '#6366f1' }}
               >
                 🤖
               </div>
-              <span className="text-white font-bold">{bot.name}</span>
+              <span className="text-white font-bold text-sm sm:text-base truncate">{bot.name}</span>
               <span
-                className="text-xs px-2 py-0.5 rounded-full"
+                className="text-[11px] px-2 py-0.5 rounded-full flex-shrink-0"
                 style={{
                   background: bot.status === 'ready' ? 'rgba(16,185,129,0.1)' : 'rgba(245,158,11,0.1)',
                   color: bot.status === 'ready' ? '#10b981' : '#f59e0b',
@@ -115,25 +115,24 @@ export default function BotDetailPage() {
           </div>
           <Link
             href={`/chat/${botId}`}
-            className="px-4 py-2 rounded-xl text-sm font-semibold text-white transition-all hover:scale-105"
-            style={{ background: 'linear-gradient(135deg,#6366f1,#4f46e5)' }}
+            className="btn-primary px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white flex-shrink-0"
           >
             💬 Test Chat
           </Link>
         </div>
       </header>
 
-      <div className="max-w-6xl mx-auto px-6 py-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
         {/* Tabs */}
         <div
-          className="flex gap-2 mb-8 p-1 rounded-2xl w-fit"
+          className="flex flex-wrap sm:flex-nowrap gap-1.5 sm:gap-2 mb-6 sm:mb-8 p-1.5 rounded-2xl w-full sm:w-fit"
           style={{ background: 'rgba(21,21,31,0.8)', border: '1px solid rgba(99,102,241,0.15)' }}
         >
           {tabs.map(tab => (
             <button
               key={tab.key}
               onClick={() => setActiveTab(tab.key as any)}
-              className="px-4 py-2 rounded-xl text-sm font-medium transition-all"
+              className="flex-1 sm:flex-initial px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all whitespace-nowrap"
               style={{
                 background: activeTab === tab.key ? 'linear-gradient(135deg,#6366f1,#4f46e5)' : 'transparent',
                 color: activeTab === tab.key ? 'white' : '#94a3b8',
@@ -170,10 +169,10 @@ export default function BotDetailPage() {
               style={{ background: 'rgba(21,21,31,0.8)', border: '1px solid rgba(99,102,241,0.15)' }}>
               <h3 className="text-white font-bold mb-4">Bot Information</h3>
               <div className="space-y-3 text-sm">
-                <div className="flex justify-between">
+                <div className="flex flex-col sm:flex-row sm:justify-between gap-1">
                   <span className="text-slate-400">Website URL</span>
                   <a href={bot.website_url} target="_blank" rel="noreferrer"
-                    className="text-indigo-400 hover:underline truncate max-w-64">{bot.website_url}</a>
+                    className="text-indigo-400 hover:underline truncate max-w-full sm:max-w-64">{bot.website_url}</a>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-400">Status</span>
@@ -224,13 +223,13 @@ export default function BotDetailPage() {
             ) : (
               <div className="space-y-3">
                 {leads.map((lead: any) => (
-                  <div key={lead.id} className="p-4 rounded-xl flex items-center justify-between"
+                  <div key={lead.id} className="p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                     style={{ background: 'rgba(21,21,31,0.8)', border: '1px solid rgba(99,102,241,0.15)' }}>
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-white font-medium">{lead.name || 'Anonymous'}</p>
-                      <p className="text-slate-400 text-sm">{lead.message?.substring(0, 80)}...</p>
+                      <p className="text-slate-400 text-sm break-words">{lead.message?.substring(0, 80)}...</p>
                     </div>
-                    <div className="text-right flex-shrink-0 ml-4">
+                    <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 flex-shrink-0">
                       {lead.whatsapp && (
                         <a
                           href={`https://wa.me/92${lead.whatsapp}?text=Aap ne chatbot par rabta kiya tha...`}
