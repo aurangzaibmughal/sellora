@@ -1,7 +1,7 @@
-// app/api/contact/route.ts - Contact form submission API (SQLite backed)
+// app/api/contact/route.ts - Contact form submission API (Supabase / SQLite backed)
 import { NextRequest, NextResponse } from 'next/server';
 import { v4 as uuidv4 } from 'uuid';
-import getDb from '@/lib/db';
+import { execute, queryAll } from '@/lib/db';
 
 export async function POST(req: NextRequest) {
   try {
@@ -23,18 +23,18 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const db = getDb();
     const id = uuidv4();
-    db.prepare(
+    await execute(
       `INSERT INTO contact_messages (id, name, email, whatsapp, subject, message)
-       VALUES (?, ?, ?, ?, ?, ?)`
-    ).run(
-      id,
-      name.trim(),
-      email.trim(),
-      whatsapp?.trim() || null,
-      subject?.trim() || 'General Inquiry',
-      message.trim()
+       VALUES (?, ?, ?, ?, ?, ?)`,
+      [
+        id,
+        name.trim(),
+        email.trim(),
+        whatsapp?.trim() || null,
+        subject?.trim() || 'General Inquiry',
+        message.trim(),
+      ]
     );
 
     return NextResponse.json({
@@ -50,10 +50,9 @@ export async function POST(req: NextRequest) {
 
 export async function GET() {
   try {
-    const db = getDb();
-    const messages = db
-      .prepare('SELECT * FROM contact_messages ORDER BY created_at DESC LIMIT 50')
-      .all();
+    const messages = await queryAll(
+      'SELECT * FROM contact_messages ORDER BY created_at DESC LIMIT 50'
+    );
     return NextResponse.json({ messages });
   } catch {
     return NextResponse.json({ error: 'Failed to load messages' }, { status: 500 });

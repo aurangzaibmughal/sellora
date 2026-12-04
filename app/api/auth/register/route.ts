@@ -1,7 +1,7 @@
 // app/api/auth/register/route.ts
 import { NextRequest, NextResponse } from 'next/server';
 import { v4 as uuidv4 } from 'uuid';
-import getDb from '@/lib/db';
+import { execute, queryOne } from '@/lib/db';
 import { hashPassword, setSessionCookie } from '@/lib/auth';
 
 export async function POST(req: NextRequest) {
@@ -21,8 +21,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Password must be at least 6 characters.' }, { status: 400 });
     }
 
-    const db = getDb();
-    const existing = db.prepare('SELECT id FROM users WHERE email = ?').get(normalizedEmail);
+    const existing = await queryOne('SELECT id FROM users WHERE email = ?', [normalizedEmail]);
     if (existing) {
       return NextResponse.json({ error: 'An account with this email already exists.' }, { status: 409 });
     }
@@ -30,9 +29,10 @@ export async function POST(req: NextRequest) {
     const userId = uuidv4();
     const passwordHash = hashPassword(password);
 
-    db.prepare(
-      `INSERT INTO users (id, name, email, password_hash, provider) VALUES (?, ?, ?, ?, 'credentials')`
-    ).run(userId, name.trim(), normalizedEmail, passwordHash);
+    await execute(
+      `INSERT INTO users (id, name, email, password_hash, provider) VALUES (?, ?, ?, ?, 'credentials')`,
+      [userId, name.trim(), normalizedEmail, passwordHash]
+    );
 
     await setSessionCookie(userId);
 

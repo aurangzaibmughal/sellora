@@ -1,6 +1,6 @@
 // lib/agents.ts - Multi-Agent System using FREE Gemini API
 import { GoogleGenerativeAI } from '@google/generative-ai';
-import getDb from './db';
+import { execute, queryAll } from './db';
 
 const GEMINI_KEY = process.env.GEMINI_API_KEY || '';
 const HAS_VALID_KEY = Boolean(GEMINI_KEY && GEMINI_KEY !== 'your_gemini_api_key_here');
@@ -67,12 +67,11 @@ export async function researcherAgent(
   botId: string,
   query: string
 ): Promise<string> {
-  const db = getDb();
-
   // Get all knowledge chunks for this bot
-  const chunks = db.prepare(
-    'SELECT content, source_url FROM knowledge_chunks WHERE bot_id = ? LIMIT 500'
-  ).all(botId) as Array<{ content: string; source_url: string }>;
+  const chunks = await queryAll<{ content: string; source_url: string }>(
+    'SELECT content, source_url FROM knowledge_chunks WHERE bot_id = ? LIMIT 500',
+    [botId]
+  );
 
   if (chunks.length === 0) {
     return 'No knowledge base found for this bot.';
@@ -242,13 +241,12 @@ export async function orchestrateAgents(params: {
   sessionId: string;
   userMessage: string;
 }): Promise<{ reply: string; leadCaptured: boolean }> {
-  const db = getDb();
-
   // Get conversation history
-  const history = db.prepare(
+  const history = await queryAll<{ role: string; content: string }>(
     `SELECT role, content FROM chat_messages 
-     WHERE session_id = ? ORDER BY created_at ASC LIMIT 20`
-  ).all(params.sessionId) as Array<{ role: string; content: string }>;
+     WHERE session_id = ? ORDER BY created_at ASC LIMIT 20`,
+    [params.sessionId]
+  );
 
   // Agent 1: Detect language & intent
   const { language, intent } = await routerAgent(params.userMessage);
@@ -276,29 +274,30 @@ export async function orchestrateAgents(params: {
   if (leadInfo.hasWhatsApp || leadInfo.hasName) {
     // Save lead to database
     const leadId = crypto.randomUUID();
-    db.prepare(
-      `INSERT OR IGNORE INTO leads (id, bot_id, name, whatsapp, message) VALUES (?, ?, ?, ?, ?)`
-    ).run(
-      leadId,
-      params.botId,
-      leadInfo.name || null,
-      leadInfo.whatsapp || null,
-      params.userMessage
+    await execute(
+      `INSERT OR IGNORE INTO leads (id, bot_id, name, whatsapp, message) VALUES (?, ?, ?, ?, ?)`,
+      [
+        leadId,
+        params.botId,
+        leadInfo.name || null,
+        leadInfo.whatsapp || null,
+        params.userMessage,
+      ]
     );
     leadCaptured = true;
 
     // Update session with visitor info
     if (leadInfo.name) {
-      db.prepare('UPDATE chat_sessions SET visitor_name = ? WHERE id = ?').run(
+      await execute('UPDATE chat_sessions SET visitor_name = ? WHERE id = ?', [
         leadInfo.name,
-        params.sessionId
-      );
+        params.sessionId,
+      ]);
     }
     if (leadInfo.whatsapp) {
-      db.prepare('UPDATE chat_sessions SET visitor_whatsapp = ? WHERE id = ?').run(
+      await execute('UPDATE chat_sessions SET visitor_whatsapp = ? WHERE id = ?', [
         leadInfo.whatsapp,
-        params.sessionId
-      );
+        params.sessionId,
+      ]);
     }
   }
 
@@ -306,13 +305,15 @@ export async function orchestrateAgents(params: {
   const userMsgId = crypto.randomUUID();
   const botMsgId = crypto.randomUUID();
 
-  db.prepare(
-    `INSERT INTO chat_messages (id, session_id, bot_id, role, content) VALUES (?, ?, ?, ?, ?)`
-  ).run(userMsgId, params.sessionId, params.botId, 'user', params.userMessage);
+  await execute(
+    `INSERT INTO chat_messages (id, session_id, bot_id, role, content) VALUES (?, ?, ?, ?, ?)`,
+    [userMsgId, params.sessionId, params.botId, 'user', params.userMessage]
+  );
 
-  db.prepare(
-    `INSERT INTO chat_messages (id, session_id, bot_id, role, content) VALUES (?, ?, ?, ?, ?)`
-  ).run(botMsgId, params.sessionId, params.botId, 'assistant', reply);
+  await execute(
+    `INSERT INTO chat_messages (id, session_id, bot_id, role, content) VALUES (?, ?, ?, ?, ?)`,
+    [botMsgId, params.sessionId, params.botId, 'assistant', reply]
+  );
 
   return { reply, leadCaptured };
 }

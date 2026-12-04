@@ -1,7 +1,7 @@
-// app/api/bots/[botId]/chat/route.ts - Chat API (Multi-Agent Orchestrator)
+// app/api/bots/[botId]/chat/route.ts - Chat API (Multi-Agent Orchestrator, Supabase + SQLite)
 import { NextRequest, NextResponse } from 'next/server';
 import { v4 as uuidv4 } from 'uuid';
-import getDb from '@/lib/db';
+import { execute, queryAll, queryOne } from '@/lib/db';
 import { orchestrateAgents } from '@/lib/agents';
 
 const corsHeaders = {
@@ -27,23 +27,21 @@ export async function POST(
       return NextResponse.json({ error: 'Message is required' }, { status: 400, headers: corsHeaders });
     }
 
-    const db = getDb();
-    const bot = db.prepare('SELECT * FROM bots WHERE id = ?').get(botId) as any;
+    const bot = await queryOne<any>('SELECT * FROM bots WHERE id = ?', [botId]);
 
     if (!bot) {
       return NextResponse.json({ error: 'Bot not found' }, { status: 404, headers: corsHeaders });
     }
 
-    // Create or reuse session
     let currentSessionId = sessionId;
     if (!currentSessionId) {
       currentSessionId = uuidv4();
-      db.prepare(
-        'INSERT INTO chat_sessions (id, bot_id) VALUES (?, ?)'
-      ).run(currentSessionId, botId);
+      await execute('INSERT INTO chat_sessions (id, bot_id) VALUES (?, ?)', [
+        currentSessionId,
+        botId,
+      ]);
     }
 
-    // Run multi-agent orchestration
     const { reply, leadCaptured } = await orchestrateAgents({
       botId,
       botName: bot.name,
@@ -53,11 +51,14 @@ export async function POST(
       userMessage: message.trim(),
     });
 
-    return NextResponse.json({
-      reply,
-      sessionId: currentSessionId,
-      leadCaptured,
-    }, { headers: corsHeaders });
+    return NextResponse.json(
+      {
+        reply,
+        sessionId: currentSessionId,
+        leadCaptured,
+      },
+      { headers: corsHeaders }
+    );
   } catch (error) {
     console.error('Chat API error:', error);
     return NextResponse.json({ error: 'Chat failed' }, { status: 500, headers: corsHeaders });
@@ -73,25 +74,23 @@ export async function GET(
   const sessionId = url.searchParams.get('sessionId');
 
   try {
-    const db = getDb();
-
     if (sessionId) {
-      // Get specific session messages
-      const messages = db.prepare(
-        'SELECT * FROM chat_messages WHERE session_id = ? ORDER BY created_at ASC'
-      ).all(sessionId);
+      const messages = await queryAll(
+        'SELECT * FROM chat_messages WHERE session_id = ? ORDER BY created_at ASC',
+        [sessionId]
+      );
       return NextResponse.json({ messages });
     }
 
-    // Get all sessions for this bot
-    const sessions = db.prepare(
-      `SELECT cs.*, COUNT(cm.id) as message_count 
+    const sessions = await queryAll(
+      `SELECT cs.*, CAST(COUNT(cm.id) AS INTEGER) as message_count 
        FROM chat_sessions cs 
        LEFT JOIN chat_messages cm ON cs.id = cm.session_id
        WHERE cs.bot_id = ? 
        GROUP BY cs.id
-       ORDER BY cs.created_at DESC`
-    ).all(botId);
+       ORDER BY cs.created_at DESC`,
+      [botId]
+    );
 
     return NextResponse.json({ sessions });
   } catch (error) {

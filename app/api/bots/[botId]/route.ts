@@ -1,6 +1,6 @@
-// app/api/bots/[botId]/route.ts - Get single bot info & widget config
+// app/api/bots/[botId]/route.ts - Get single bot info & widget config (Supabase + SQLite)
 import { NextRequest, NextResponse } from 'next/server';
-import getDb from '@/lib/db';
+import { execute, queryOne } from '@/lib/db';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -19,19 +19,19 @@ export async function GET(
   const { botId } = await params;
 
   try {
-    const db = getDb();
-    const bot = db.prepare(`
-      SELECT b.*,
-        COUNT(DISTINCT kc.id) as chunk_count,
-        COUNT(DISTINCT l.id) as lead_count,
-        COUNT(DISTINCT cs.id) as session_count
+    const bot = await queryOne(
+      `SELECT b.*,
+        CAST(COUNT(DISTINCT kc.id) AS INTEGER) as chunk_count,
+        CAST(COUNT(DISTINCT l.id) AS INTEGER) as lead_count,
+        CAST(COUNT(DISTINCT cs.id) AS INTEGER) as session_count
       FROM bots b
       LEFT JOIN knowledge_chunks kc ON b.id = kc.bot_id
       LEFT JOIN leads l ON b.id = l.bot_id
       LEFT JOIN chat_sessions cs ON b.id = cs.bot_id
       WHERE b.id = ?
-      GROUP BY b.id
-    `).get(botId);
+      GROUP BY b.id`,
+      [botId]
+    );
 
     if (!bot) {
       return NextResponse.json({ error: 'Bot not found' }, { status: 404, headers: corsHeaders });
@@ -53,13 +53,13 @@ export async function PATCH(
     const body = await req.json();
     const { name, bot_color, welcome_message } = body;
 
-    const db = getDb();
-    db.prepare(`
-      UPDATE bots SET name = ?, bot_color = ?, welcome_message = ?, updated_at = CURRENT_TIMESTAMP
-      WHERE id = ?
-    `).run(name, bot_color, welcome_message, botId);
+    await execute(
+      `UPDATE bots SET name = ?, bot_color = ?, welcome_message = ?, updated_at = CURRENT_TIMESTAMP
+       WHERE id = ?`,
+      [name, bot_color, welcome_message, botId]
+    );
 
-    const bot = db.prepare('SELECT * FROM bots WHERE id = ?').get(botId);
+    const bot = await queryOne('SELECT * FROM bots WHERE id = ?', [botId]);
     return NextResponse.json({ bot });
   } catch (error) {
     return NextResponse.json({ error: 'Failed to update bot' }, { status: 500 });
@@ -73,8 +73,7 @@ export async function DELETE(
   const { botId } = await params;
 
   try {
-    const db = getDb();
-    db.prepare('DELETE FROM bots WHERE id = ?').run(botId);
+    await execute('DELETE FROM bots WHERE id = ?', [botId]);
     return NextResponse.json({ success: true });
   } catch (error) {
     return NextResponse.json({ error: 'Failed to delete bot' }, { status: 500 });

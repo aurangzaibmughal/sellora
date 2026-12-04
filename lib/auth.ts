@@ -1,7 +1,7 @@
 // lib/auth.ts - Zero-dependency Google OAuth 2.0 + Signed Session Cookie + Scrypt Auth
 import crypto from 'crypto';
 import { cookies } from 'next/headers';
-import getDb from './db';
+import { queryOne } from './db';
 
 export const SESSION_COOKIE_NAME = 'sellora_session';
 export const OAUTH_STATE_COOKIE = 'sellora_oauth_state';
@@ -117,10 +117,10 @@ export async function getSessionUser(): Promise<SessionUser | null> {
     const verified = verifySessionToken(token);
     if (!verified) return null;
 
-    const db = getDb();
-    const user = db
-      .prepare('SELECT id, name, email, avatar_url, provider FROM users WHERE id = ?')
-      .get(verified.uid) as SessionUser | undefined;
+    const user = await queryOne<SessionUser>(
+      'SELECT id, name, email, avatar_url, provider FROM users WHERE id = ?',
+      [verified.uid]
+    );
 
     return user || null;
   } catch {

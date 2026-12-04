@@ -1,6 +1,6 @@
 // app/api/auth/login/route.ts
 import { NextRequest, NextResponse } from 'next/server';
-import getDb from '@/lib/db';
+import { queryOne } from '@/lib/db';
 import { setSessionCookie, verifyPassword } from '@/lib/auth';
 
 export async function POST(req: NextRequest) {
@@ -12,19 +12,17 @@ export async function POST(req: NextRequest) {
     }
 
     const normalizedEmail = email.trim().toLowerCase();
-    const db = getDb();
-    const user = db
-      .prepare('SELECT id, name, email, password_hash, avatar_url, provider FROM users WHERE email = ?')
-      .get(normalizedEmail) as
-      | {
-          id: string;
-          name: string;
-          email: string;
-          password_hash: string | null;
-          avatar_url: string | null;
-          provider: string;
-        }
-      | undefined;
+    const user = await queryOne<{
+      id: string;
+      name: string;
+      email: string;
+      password_hash: string | null;
+      avatar_url: string | null;
+      provider: string;
+    }>(
+      'SELECT id, name, email, password_hash, avatar_url, provider FROM users WHERE email = ?',
+      [normalizedEmail]
+    );
 
     if (!user) {
       return NextResponse.json({ error: 'Invalid email or password.' }, { status: 401 });

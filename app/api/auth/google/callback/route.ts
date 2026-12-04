@@ -2,7 +2,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { v4 as uuidv4 } from 'uuid';
-import getDb from '@/lib/db';
+import { execute, queryOne } from '@/lib/db';
 import {
   OAUTH_STATE_COOKIE,
   getAppBaseUrl,
@@ -84,20 +84,21 @@ export async function GET(req: NextRequest) {
       return NextResponse.redirect(new URL('/login?error=google_email_missing', baseUrl));
     }
 
-    const db = getDb();
-    let existing = db.prepare('SELECT id FROM users WHERE email = ?').get(email) as { id: string } | undefined;
+    const existing = await queryOne<{ id: string }>('SELECT id FROM users WHERE email = ?', [email]);
 
     let userId: string;
     if (existing) {
       userId = existing.id;
-      db.prepare(
-        `UPDATE users SET name = ?, avatar_url = ?, google_id = ?, provider = 'google' WHERE id = ?`
-      ).run(name, avatarUrl, googleId, userId);
+      await execute(
+        `UPDATE users SET name = ?, avatar_url = ?, google_id = ?, provider = 'google' WHERE id = ?`,
+        [name, avatarUrl, googleId, userId]
+      );
     } else {
       userId = uuidv4();
-      db.prepare(
-        `INSERT INTO users (id, name, email, avatar_url, provider, google_id) VALUES (?, ?, ?, ?, 'google', ?)`
-      ).run(userId, name, email, avatarUrl, googleId);
+      await execute(
+        `INSERT INTO users (id, name, email, avatar_url, provider, google_id) VALUES (?, ?, ?, ?, 'google', ?)`,
+        [userId, name, email, avatarUrl, googleId]
+      );
     }
 
     await setSessionCookie(userId);
