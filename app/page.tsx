@@ -1,9 +1,14 @@
 'use client';
 // app/page.tsx - Sellora Flagship Landing Page
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+
+const HERO_PREFIX = 'Turn Any Website Into an ';
+const HERO_ACCENT = 'AI Sales Rep';
+const HERO_SUFFIX = ' in 2 Minutes';
+const HERO_FULL = HERO_PREFIX + HERO_ACCENT + HERO_SUFFIX;
 
 interface DemoMessage {
   role: 'user' | 'bot';
@@ -47,7 +52,31 @@ const DEMO_SCENARIOS: Array<{
 ];
 
 export default function HomePage() {
+  const [typedCount, setTypedCount] = useState(0);
   const [activeScenario, setActiveScenario] = useState(0);
+
+  useEffect(() => {
+    setTypedCount(0);
+    const interval = setInterval(() => {
+      setTypedCount((prev) => {
+        if (prev >= HERO_FULL.length) {
+          clearInterval(interval);
+          return prev;
+        }
+        return prev + 1;
+      });
+    }, 38);
+    return () => clearInterval(interval);
+  }, []);
+
+  const prefixTyped = HERO_PREFIX.slice(0, Math.min(typedCount, HERO_PREFIX.length));
+  const accentStart = HERO_PREFIX.length;
+  const accentTyped = HERO_ACCENT.slice(
+    0,
+    Math.max(0, Math.min(typedCount - accentStart, HERO_ACCENT.length))
+  );
+  const suffixStart = HERO_PREFIX.length + HERO_ACCENT.length;
+  const suffixTyped = HERO_SUFFIX.slice(0, Math.max(0, typedCount - suffixStart));
   const [messages, setMessages] = useState<DemoMessage[]>([
     {
       role: 'bot',
@@ -150,10 +179,17 @@ export default function HomePage() {
                 Autonomous Multi-Agent Sales Platform • 100% Free Stack
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-white">
-                Turn Any Website Into an{' '}
-                <span className="gradient-accent-text">AI Sales Rep</span>{' '}
-                in 2 Minutes
+              <h1
+                aria-label={HERO_FULL}
+                className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-white min-h-[132px] sm:min-h-[168px] lg:min-h-[196px]"
+              >
+                {prefixTyped}
+                {accentTyped && <span className="gradient-accent-text">{accentTyped}</span>}
+                {suffixTyped}
+                <span
+                  aria-hidden="true"
+                  className="inline-block w-[3px] h-[0.9em] ml-1 align-middle bg-indigo-400 animate-pulse"
+                />
               </h1>
 
               <p className="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
