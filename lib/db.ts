@@ -3,18 +3,16 @@ import Database from 'better-sqlite3';
 import path from 'path';
 import { existsSync, mkdirSync } from 'fs';
 
-const DB_DIR = path.join(process.cwd(), 'data');
+const DB_DIR = process.env.VERCEL ? '/tmp/sellora-data' : path.join(process.cwd(), 'data');
 const DB_PATH = path.join(DB_DIR, 'chatbot_saas.db');
-
-// Ensure data directory exists
-if (!existsSync(DB_DIR)) {
-  mkdirSync(DB_DIR, { recursive: true });
-}
 
 let db: Database.Database;
 
 function getDb(): Database.Database {
   if (!db) {
+    if (!existsSync(DB_DIR)) {
+      mkdirSync(DB_DIR, { recursive: true });
+    }
     db = new Database(DB_PATH);
     db.pragma('journal_mode = WAL');
     db.pragma('foreign_keys = ON');
