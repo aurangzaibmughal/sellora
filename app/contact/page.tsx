@@ -66,10 +66,10 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#05060a] bg-grid">
+    <div className="min-h-screen flex flex-col bg-[#05060a] bg-grid overflow-x-clip">
       <Navbar />
 
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-clip">
         <section className="hero-glow py-16 px-4 sm:px-6 border-b border-white/[0.06]">
           <div className="max-w-3xl mx-auto text-center space-y-4">
             <div className="flex flex-wrap items-center justify-center gap-3">
@@ -101,7 +101,7 @@ export default function ContactPage() {
         <section className="py-16 px-4 sm:px-6">
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
             {/* Left Info Cards */}
-            <div className="lg:col-span-5 space-y-5">
+            <div className="lg:col-span-5 min-w-0 space-y-5">
               <div className="glass-panel rounded-2xl p-6 space-y-3">
                 <div className="text-xs font-mono text-indigo-400 uppercase">
                   {isUr ? 'Support Hours' : 'Support Hours'}
@@ -154,7 +154,7 @@ export default function ContactPage() {
             </div>
 
             {/* Right Contact Form */}
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-7 min-w-0">
               <form onSubmit={handleSubmit} className="glass-panel rounded-3xl p-7 sm:p-9 space-y-5">
                 <h2 className="text-2xl font-bold text-white">
                   {isUr ? 'Message Bhejein' : 'Send a Message'}

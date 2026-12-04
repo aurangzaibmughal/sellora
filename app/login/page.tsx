@@ -68,10 +68,10 @@ function LoginContent() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#05060a] bg-grid">
+    <div className="min-h-screen flex flex-col bg-[#05060a] bg-grid overflow-x-clip">
       <Navbar />
 
-      <main className="flex-1 hero-glow flex items-center justify-center px-4 py-14">
+      <main className="flex-1 hero-glow flex items-center justify-center px-4 py-10 sm:py-14 overflow-x-clip">
         <div className="w-full max-w-md space-y-6">
           <div className="glass-panel rounded-3xl p-7 sm:p-9 space-y-6">
             {/* Brand Header */}

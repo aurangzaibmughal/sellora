@@ -97,10 +97,10 @@ export default function FAQsPage() {
   });
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#05060a] bg-grid">
+    <div className="min-h-screen flex flex-col bg-[#05060a] bg-grid overflow-x-clip">
       <Navbar />
 
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-clip">
         <section className="hero-glow py-16 px-4 sm:px-6 border-b border-white/[0.06]">
           <div className="max-w-3xl mx-auto text-center space-y-5">
             <div className="flex flex-wrap items-center justify-center gap-3">

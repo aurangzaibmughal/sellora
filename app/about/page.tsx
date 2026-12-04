@@ -56,10 +56,10 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#05060a] bg-grid">
+    <div className="min-h-screen flex flex-col bg-[#05060a] bg-grid overflow-x-clip">
       <Navbar />
 
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-clip">
         {/* Hero */}
         <section className="hero-glow py-20 px-4 sm:px-6 border-b border-white/[0.06]">
           <div className="max-w-4xl mx-auto text-center space-y-6">

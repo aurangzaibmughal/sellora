@@ -78,7 +78,7 @@ export default function TestChatPage() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#05060a] bg-grid">
+    <div className="min-h-screen flex flex-col bg-[#05060a] bg-grid overflow-x-clip">
       {/* Header */}
       <header
         className="px-4 sm:px-6 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.07] bg-[#05060a]/90 backdrop-blur-xl"

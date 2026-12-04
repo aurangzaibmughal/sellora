@@ -165,15 +165,15 @@ export default function HomePage() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#05060a] bg-grid">
+    <div className="min-h-screen flex flex-col bg-[#05060a] bg-grid overflow-x-clip">
       <Navbar />
 
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-clip">
         {/* HERO SECTION */}
-        <section className="relative overflow-hidden hero-glow pt-16 pb-24 px-4 sm:px-6 border-b border-white/[0.06]">
-          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <section className="relative overflow-hidden hero-glow pt-12 sm:pt-16 pb-16 sm:pb-24 px-4 sm:px-6 border-b border-white/[0.06]">
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Copy */}
-            <div className="lg:col-span-7 space-y-7">
+            <div className="lg:col-span-7 min-w-0 space-y-6 sm:space-y-7">
               <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-400/25 text-indigo-300 text-xs font-semibold tracking-wide">
                 <span className="w-2 h-2 rounded-full bg-indigo-400 animate-pulse" />
                 Autonomous Multi-Agent Sales Platform • 100% Free Stack
@@ -235,8 +235,8 @@ export default function HomePage() {
             </div>
 
             {/* Right Interactive Live Simulation */}
-            <div className="lg:col-span-5">
-              <div className="glass-panel rounded-2xl overflow-hidden">
+            <div className="lg:col-span-5 min-w-0">
+              <div className="glass-panel rounded-2xl overflow-hidden max-w-full">
                 {/* Simulator Header */}
                 <div className="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-2 bg-white/[0.02]">
                   <div className="flex items-center gap-3">
@@ -386,10 +386,10 @@ export default function HomePage() {
         </section>
 
         {/* BILINGUAL COMPARISON */}
-        <section className="py-20 px-4 sm:px-6 border-b border-white/[0.06]">
-          <div className="max-w-6xl mx-auto glass-panel rounded-3xl p-8 sm:p-12">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-              <div className="space-y-4">
+        <section className="py-16 sm:py-20 px-4 sm:px-6 border-b border-white/[0.06]">
+          <div className="max-w-6xl mx-auto glass-panel rounded-3xl p-5 sm:p-12">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 items-center">
+              <div className="min-w-0 space-y-4">
                 <span className="text-xs font-semibold uppercase tracking-widest text-cyan-400">
                   Built for Local &amp; Global Brands
                 </span>

@@ -116,7 +116,7 @@ export default function CreateBotPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#05060a] bg-grid">
+    <div className="min-h-screen bg-[#05060a] bg-grid overflow-x-clip">
       {/* Header */}
       <header
         className="sticky top-0 z-50 px-6 py-4 border-b border-white/[0.07] bg-[#05060a]/85 backdrop-blur-xl"
