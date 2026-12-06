@@ -246,8 +246,9 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#05060a] flex items-center justify-center text-slate-400 text-sm">
-          Loading...
+        <div className="min-h-screen bg-[#05060a] flex flex-col items-center justify-center text-slate-400 text-sm gap-2">
+          <h1 className="text-2xl font-extrabold text-white">Sign In to Sellora AI</h1>
+          <span>Loading...</span>
         </div>
       }
     >

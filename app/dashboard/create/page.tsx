@@ -109,8 +109,9 @@ export default function CreateBotPage() {
 
   if (!authChecked) {
     return (
-      <div className="min-h-screen bg-[#05060a] flex items-center justify-center text-slate-400 text-sm">
-        Checking authentication...
+      <div className="min-h-screen bg-[#05060a] flex flex-col items-center justify-center text-slate-400 text-sm gap-2">
+        <h1 className="text-2xl font-bold text-white">Create AI Chatbot — Sellora</h1>
+        <span>Checking authentication...</span>
       </div>
     );
   }

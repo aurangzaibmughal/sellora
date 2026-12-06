@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import LanguageToggle from '@/components/LanguageToggle';
+import Breadcrumbs from '@/components/Breadcrumbs';
 import { useLanguage } from '@/context/LanguageContext';
 
 interface FAQItem {
@@ -96,9 +97,27 @@ export default function FAQsPage() {
     return matchCategory && matchSearch;
   });
 
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((f) => ({
+      '@type': 'Question',
+      name: f.q_en,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: f.a_en,
+      },
+    })),
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-[#05060a] bg-grid overflow-x-clip">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <Navbar />
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'FAQs' }]} />
 
       <main className="flex-1 overflow-x-clip">
         <section className="hero-glow py-16 px-4 sm:px-6 border-b border-white/[0.06]">

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import LanguageToggle from '@/components/LanguageToggle';
+import Breadcrumbs from '@/components/Breadcrumbs';
 import { useLanguage } from '@/context/LanguageContext';
 
 export default function ContactPage() {
@@ -68,6 +69,7 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen flex flex-col bg-[#05060a] bg-grid overflow-x-clip">
       <Navbar />
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: isUr ? 'Rabta' : 'Contact' }]} />
 
       <main className="flex-1 overflow-x-clip">
         <section className="hero-glow py-16 px-4 sm:px-6 border-b border-white/[0.06]">

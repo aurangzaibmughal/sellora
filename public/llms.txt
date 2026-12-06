@@ -1,0 +1,10 @@
+# Sellora AI
+> Autonomous Multi-Agent Website Chatbot SaaS supporting fluent Roman Urdu and English.
+
+## Public Pages
+- Home: https://sellora-dun-omega.vercel.app/
+- About: https://sellora-dun-omega.vercel.app/about
+- FAQs: https://sellora-dun-omega.vercel.app/faqs
+- Contact: https://sellora-dun-omega.vercel.app/contact
+- Privacy Policy: https://sellora-dun-omega.vercel.app/privacy
+- Terms of Service: https://sellora-dun-omega.vercel.app/terms

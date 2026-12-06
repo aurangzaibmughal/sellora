@@ -183,9 +183,12 @@ export default function HomePage() {
                 aria-label={HERO_FULL}
                 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-white min-h-[108px] sm:min-h-[168px] lg:min-h-[196px]"
               >
-                {prefixTyped}
-                {accentTyped && <span className="gradient-accent-text">{accentTyped}</span>}
-                {suffixTyped}
+                <span className="sr-only">{HERO_FULL}</span>
+                <span aria-hidden="true">
+                  {prefixTyped}
+                  {accentTyped && <span className="gradient-accent-text">{accentTyped}</span>}
+                  {suffixTyped}
+                </span>
                 <span
                   aria-hidden="true"
                   className="inline-block w-[3px] h-[0.9em] ml-1 align-middle bg-indigo-400 animate-pulse"

@@ -79,6 +79,10 @@ export default function Footer() {
 
         <div className="border-t border-white/[0.06] mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>© {new Date().getFullYear()} Sellora AI. All rights reserved.</p>
+          <div className="flex items-center gap-4">
+            <Link href="/privacy" className="hover:text-slate-300 transition-colors">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-slate-300 transition-colors">Terms of Service</Link>
+          </div>
           <p>Built with Next.js, TypeScript, Tailwind CSS &amp; Multi-Agent AI</p>
         </div>
       </div>

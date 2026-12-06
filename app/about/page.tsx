@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import LanguageToggle from '@/components/LanguageToggle';
+import Breadcrumbs from '@/components/Breadcrumbs';
 import { useLanguage } from '@/context/LanguageContext';
 
 export default function AboutPage() {
@@ -58,6 +59,7 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen flex flex-col bg-[#05060a] bg-grid overflow-x-clip">
       <Navbar />
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: isUr ? 'Hamare Baare Mein' : 'About' }]} />
 
       <main className="flex-1 overflow-x-clip">
         {/* Hero */}
