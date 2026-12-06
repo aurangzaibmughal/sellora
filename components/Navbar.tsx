@@ -19,6 +19,7 @@ export default function Navbar() {
   const { lang, setLang } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [user, setUser] = useState<AuthUser | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [authLoaded, setAuthLoaded] = useState(false);
 
   const navLinks = [
@@ -27,12 +28,16 @@ export default function Navbar() {
     { href: '/faqs', label: lang === 'ur' ? 'Sawalat (FAQs)' : 'FAQs' },
     { href: '/contact', label: lang === 'ur' ? 'Rabta (Contact)' : 'Contact' },
     { href: '/dashboard', label: lang === 'ur' ? 'Dashboard' : 'Dashboard' },
+    ...(isAdmin ? [{ href: '/admin', label: 'Admin' }] : []),
   ];
 
   useEffect(() => {
     fetch('/api/auth/me')
       .then((r) => r.json())
-      .then((data) => setUser(data.user || null))
+      .then((data) => {
+        setUser(data.user || null);
+        setIsAdmin(Boolean(data.isAdmin));
+      })
       .catch(() => {})
       .finally(() => setAuthLoaded(true));
   }, [pathname]);

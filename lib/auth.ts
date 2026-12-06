@@ -127,3 +127,22 @@ export async function getSessionUser(): Promise<SessionUser | null> {
     return null;
   }
 }
+
+export async function isAdminUser(user: SessionUser | null): Promise<boolean> {
+  if (!user) return false;
+
+  const configured = (process.env.ADMIN_EMAILS || '')
+    .split(',')
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
+
+  if (configured.length > 0) {
+    return configured.includes(user.email.toLowerCase());
+  }
+
+  // Fallback when ADMIN_EMAILS is not configured: first registered user is platform owner/admin
+  const firstUser = await queryOne<{ id: string }>(
+    'SELECT id FROM users ORDER BY created_at ASC LIMIT 1'
+  );
+  return Boolean(firstUser && firstUser.id === user.id);
+}

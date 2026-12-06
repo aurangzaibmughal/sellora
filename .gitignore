@@ -44,5 +44,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# sqlite wal/shm runtime files
+data/*.db-shm
+data/*.db-wal
+
 .vercel
 .env*
