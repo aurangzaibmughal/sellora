@@ -39,6 +39,7 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm text-slate-400">
               <li><Link href="/" className="hover:text-white transition-colors">Home</Link></li>
               <li><Link href="/about" className="hover:text-white transition-colors">{lang === 'ur' ? 'Hamare Baare Mein' : 'About Sellora'}</Link></li>
+              <li><Link href="/ceo-message" className="hover:text-white transition-colors">{lang === 'ur' ? 'CEO Ka Paigham' : 'CEO Message'}</Link></li>
               <li><Link href="/faqs" className="hover:text-white transition-colors">{lang === 'ur' ? 'Sawalat (FAQs)' : 'FAQs'}</Link></li>
               <li><Link href="/contact" className="hover:text-white transition-colors">{lang === 'ur' ? 'Rabta Karein' : 'Contact Us'}</Link></li>
             </ul>
@@ -83,7 +84,12 @@ export default function Footer() {
             <Link href="/privacy" className="hover:text-slate-300 transition-colors">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-slate-300 transition-colors">Terms of Service</Link>
           </div>
-          <p>Built with Next.js, TypeScript, Tailwind CSS &amp; Multi-Agent AI</p>
+          <p>
+            Developed by{' '}
+            <Link href="/ceo-message" className="text-indigo-400 hover:text-indigo-300 font-semibold transition-colors">
+              Aurangzaib Mughal
+            </Link>
+          </p>
         </div>
       </div>
     </footer>

@@ -25,6 +25,7 @@ export default function Navbar() {
   const navLinks = [
     { href: '/', label: lang === 'ur' ? 'Home' : 'Home' },
     { href: '/about', label: lang === 'ur' ? 'Hamare Baare Mein' : 'About' },
+    { href: '/ceo-message', label: lang === 'ur' ? 'CEO Message' : 'CEO Message' },
     { href: '/faqs', label: lang === 'ur' ? 'Sawalat (FAQs)' : 'FAQs' },
     { href: '/contact', label: lang === 'ur' ? 'Rabta (Contact)' : 'Contact' },
     { href: '/dashboard', label: lang === 'ur' ? 'Dashboard' : 'Dashboard' },
