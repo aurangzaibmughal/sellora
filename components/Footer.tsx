@@ -38,6 +38,7 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5 text-sm text-slate-400">
               <li><Link href="/" className="hover:text-white transition-colors">Home</Link></li>
+              <li><Link href="/pricing" className="hover:text-white transition-colors">{lang === 'ur' ? 'Rates / Pricing' : 'Pricing'}</Link></li>
               <li><Link href="/about" className="hover:text-white transition-colors">{lang === 'ur' ? 'Hamare Baare Mein' : 'About Sellora'}</Link></li>
               <li><Link href="/ceo-message" className="hover:text-white transition-colors">{lang === 'ur' ? 'CEO Ka Paigham' : 'CEO Message'}</Link></li>
               <li><Link href="/faqs" className="hover:text-white transition-colors">{lang === 'ur' ? 'Sawalat (FAQs)' : 'FAQs'}</Link></li>
